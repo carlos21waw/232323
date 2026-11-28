@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>West Virginia Roleplay (WVRP) — Staff Application Portal</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0b1120; color: #e2e8f0; margin: 0; padding: 32px 16px; }
+    .container { max-width: 760px; margin: 0 auto; background: #111827; border: 1px solid #1e293b; border-radius: 12px; padding: 28px; }
+    h1 { margin: 0 0 6px; font-size: 24px; color: #f8fafc; }
+    p.sub { margin: 0 0 20px; color: #94a3b8; font-size: 14px; }
+    .notice { background: #1e293b; border-left: 4px solid #d97706; padding: 12px 14px; border-radius: 6px; font-size: 13px; margin-bottom: 20px; }
+    .field { margin-bottom: 18px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; }
+    input, textarea { width: 100%; box-sizing: border-box; background: #0f172a; color: #f8fafc; border: 1px solid #334155; border-radius: 8px; padding: 10px 12px; font-size: 14px; }
+    textarea { min-height: 96px; resize: vertical; }
+    button { background: #1e3a8a; color: #fff; border: none; border-radius: 8px; padding: 11px 18px; font-weight: 600; cursor: pointer; font-size: 14px; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .status { margin-top: 14px; padding: 12px; border-radius: 8px; font-size: 14px; display: none; }
+    .status.ok { display: block; background: rgba(22, 163, 74, 0.2); border: 1px solid #16a34a; }
+    .status.err { display: block; background: rgba(220, 38, 38, 0.2); border: 1px solid #dc2626; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>West Virginia Roleplay (WVRP) — Staff Application Portal</h1>
+    <p class="sub">Authenticated Discord OAuth submission portal with verified session activity tracking.</p>
+
+    <div class="notice">
+      Activity Disclosure: This portal records your completion duration, tab/page exits and returns, typed characters, and pasted text length for reviewer integrity checks.
+    </div>
+
+    <div id="authSection">
+      <button id="loginBtn" type="button">Sign in with Discord</button>
+    </div>
+
+    <form id="appForm" style="display:none;">
+      <p id="userBanner" style="color:#93c5fd;font-size:14px;"></p>
+      <div class="field">
+        <label for="robloxUsername">Roblox Username (Required for verification)</label>
+        <input id="robloxUsername" type="text" required placeholder="Enter your exact Roblox username" />
+      </div>
+      <div id="questionsContainer"></div>
+      <button id="submitBtn" type="submit">Submit Staff Application</button>
+    </form>
+
+    <div id="statusBox" class="status"></div>
+  </div>
+
+  <script>
+    (async function () {
+      let bearerToken = null;
+      const telemetry = {
+        startedAt: Date.now(),
+        pageExits: 0,
+        pageReturns: 0,
+        typedChars: 0,
+        pastedChars: 0,
+        pasteEvents: 0,
+      };
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) telemetry.pageExits += 1;
+        else telemetry.pageReturns += 1;
+      });
+
+      const statusBox = document.getElementById('statusBox');
+      function showStatus(msg, isOk) {
+        statusBox.textContent = msg;
+        statusBox.className = 'status ' + (isOk ? 'ok' : 'err');
+      }
+
+      document.getElementById('loginBtn').addEventListener('click', () => {
+        window.location.href = '/auth/discord';
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const authCode = params.get('auth_code');
+      if (authCode) {
+        window.history.replaceState({}, '', '/apply');
+        const exRes = await fetch('/api/auth/exchange', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ authCode }),
+        });
+        const exData = await exRes.json();
+        if (exData.ok && exData.token) {
+          bearerToken = exData.token;
+          document.getElementById('authSection').style.display = 'none';
+          document.getElementById('appForm').style.display = 'block';
+          document.getElementById('userBanner').textContent = `Signed in as ${exData.user.globalName || exData.user.username} (${exData.user.id})`;
+          await loadQuestions();
+        } else {
+          showStatus(exData.error || 'OAuth login failed.', false);
+        }
+      }
+
+      async function loadQuestions() {
+        const res = await fetch('/api/applications/questions');
+        const data = await res.json();
+        const container = document.getElementById('questionsContainer');
+        container.innerHTML = '';
+        if (!data.enabled) {
+          document.getElementById('submitBtn').disabled = true;
+          showStatus('Staff applications are currently closed.', false);
+          return;
+        }
+        for (const q of data.questions) {
+          const wrap = document.createElement('div');
+          wrap.className = 'field';
+          const lbl = document.createElement('label');
+          lbl.textContent = q.prompt;
+          const ta = document.createElement('textarea');
+          ta.dataset.key = q.key;
+          ta.maxLength = q.maxLength || 1000;
+          ta.required = Boolean(q.required);
+          ta.addEventListener('keydown', (e) => {
+            if (e.key.length === 1 && !e.ctrlKey && !e.metaKey) telemetry.typedChars += 1;
+          });
+          ta.addEventListener('paste', (e) => {
+            const pasted = (e.clipboardData || window.clipboardData)?.getData('text') || '';
+            telemetry.pasteEvents += 1;
+            telemetry.pastedChars += pasted.length;
+          });
+          wrap.appendChild(lbl);
+          wrap.appendChild(ta);
+          container.appendChild(wrap);
+        }
+      }
+
+      document.getElementById('appForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!bearerToken) return showStatus('Sign in with Discord first.', false);
+        const btn = document.getElementById('submitBtn');
+        btn.disabled = true;
+
+        const answers = [...document.querySelectorAll('#questionsContainer textarea')].map((ta) => ({
+          key: ta.dataset.key,
+          answer: ta.value.trim(),
+        }));
+
+        try {
+          const res = await fetch('/api/applications/submit', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': 'Bearer ' + bearerToken,
+            },
+            body: JSON.stringify({
+              robloxUsername: document.getElementById('robloxUsername').value.trim(),
+              answers,
+              telemetry: {
+                ...telemetry,
+                durationMs: Date.now() - telemetry.startedAt,
+              },
+            }),
+          });
+          const data = await res.json();
+          if (data.ok) {
+            showStatus(`Application ${data.applicationCode} submitted! Check your Discord DMs for updates.`, true);
+          } else {
+            showStatus(data.error || 'Submission failed.', false);
+            btn.disabled = false;
+          }
+        } catch (err) {
+          showStatus('Network error submitting application.', false);
+          btn.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

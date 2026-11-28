@@ -1,0 +1,1441 @@
+WEST VIRGINIA ROLEPLAY (WVRP)
+ULTIMATE DISCORD COMPONENTS V2 MANAGEMENT BOT
+You are a senior Discord.js developer, backend engineer, database architect, and software security engineer.
+Build a complete, production-ready Discord management bot exclusively for West Virginia Roleplay (WVRP), an Emergency Response: Liberty County (ER:LC) roleplay community.
+This is a real Discord bot project. Do not build a fake dashboard, UI prototype, static demonstration, or website-only application.
+The bot must use real Discord interactions, real database operations, working commands, actual API integrations, and persistent data.
+IMPORTANT: Do not limit the bot to 100 commands. Implement the command catalog below, and build an expandable architecture that allows additional commands and modules to be added later.
+A separate music bot will be developed in the future. Do not implement music commands or music playback in this project.
+1. TECHNOLOGY STACK
+Use:
+• Node.js
+• JavaScript ES Modules
+• discord.js v14
+• Discord Components V2
+• SQLite
+• better-sqlite3
+• dotenv
+• Discord REST API
+• Modular command architecture
+• Proper asynchronous error handling
+Use actual Discord Components V2 functionality.
+Use the appropriate builders and flags, including:
+• ContainerBuilder
+• TextDisplayBuilder
+• SectionBuilder
+• SeparatorBuilder
+• ThumbnailBuilder
+• MediaGalleryBuilder
+• ButtonBuilder
+• StringSelectMenuBuilder
+• UserSelectMenuBuilder
+• ModalBuilder
+• TextInputBuilder
+• MessageFlags.IsComponentsV2
+Use compatible discord.js v14 functionality. Do not simulate Components V2 using ordinary embeds.
+1. COMMAND SYSTEM
+Build an expandable command system.
+Default prefix: -
+Every applicable command must support:
+• Slash commands (/)
+• Prefix commands (-)
+Both command systems must use the same underlying command handlers and business logic.
+Requirements:
+• Modular command files.
+• Command categories.
+• Command aliases.
+• Permission requirements.
+• Argument validation.
+• Cooldowns where appropriate.
+• Error handling.
+• Command registration.
+• Automatic command discovery.
+• Support for nested slash commands and subcommands.
+• Support for future modules without rewriting the command handler.
+Do not impose an artificial command limit.
+The command catalog below defines the initial requested functionality.
+1. COMMAND CATALOG
+Implement the following command groups and functionality.
+TICKETS
+• -ticketpanel — Post the ticket panel.
+• -ticketbl — Block a user from opening tickets.
+• -ticketunbl — Unblock a user from opening tickets.
+• -testidle [time] — Test an inactive ticket warning.
+• /ticket add — Add a member to a ticket.
+• /ticket remove — Remove a member from a ticket.
+• /ticket claim — Claim a ticket.
+• /ticket unclaim — Unclaim a ticket.
+• /ticket close — Close a ticket.
+• /ticket rename — Rename a ticket.
+• /ticket close-request — Request ticket closure confirmation.
+Ticket categories:
+• General Support
+• High Rank Support
+• Department Support
+Implement:
+• Ticket creation.
+• Private ticket channels.
+• Staff claiming and unclaiming.
+• Ticket priority.
+• Ticket escalation.
+• Member management.
+• Inactivity warnings.
+• Close confirmations.
+• HTML transcripts.
+• Transcript attachments.
+• Ticket audit logs.
+• Persistent ticket records.
+• Staff controls to pause the AI assistant.
+When tickets close, preserve messages, attachments, and participants in the transcript.
+Allow authorized staff and the original ticket opener to access their transcript.
+SESSIONS
+• /session vote
+• /session startup
+• /session shutdown
+• /session low
+• /session full
+• -sessionpanel
+Implement session announcements, voting, session status, history, and configurable announcement channels.
+ER:LC INTEGRATION
+• /erlc run
+• -erlc info
+• /erlc info
+• /erlc staff
+• /erlc players
+• /erlc logs
+• -whitelist
+• -unwhitelist
+Use the official ER:LC API v2.
+Implement:
+• Live server information.
+• Player lists.
+• Team information.
+• In-game staff.
+• Kill logs.
+• Join and leave logs.
+• Vehicle information.
+• Emergency calls.
+• Moderator logs.
+• Server commands.
+• Server announcements.
+• Server status.
+• Livery detection whitelist.
+• API error handling.
+• API polling and caching.
+Never fabricate ER:LC information.
+When the API is unavailable, clearly report that the information cannot currently be retrieved.
+Other bot functionality must continue working when ER:LC integration is disabled.
+COMMS CHECKER
+• /comms whitelist
+• /comms unwhitelist
+• /comms whitelists
+• /comms message
+Implement configurable comms checker whitelist management and message settings.
+STAFF MANAGEMENT
+• /infract
+• /infraction view
+• /infraction revoke
+• /shift online
+• /shift active
+• /mod-panel
+• -staffoftheweek
+• /promote
+• /promotion view
+• /promotion revoke
+• -gban
+• -gunban
+• -botbl
+• -botunbl
+Implement:
+• Staff warnings.
+• Staff strikes.
+• Infractions.
+• Retirement and termination.
+• Automatic staff role removal when applicable.
+• Promotion records.
+• Demotion records.
+• Staff history.
+• Infraction history.
+• Promotion history.
+• Staff blacklists.
+• Staff activity.
+• Staff leaderboards.
+• Staff of the Week.
+• Global bans.
+• Bot access restrictions.
+• Moderator panel access.
+All administrative actions must be permission-protected and audited.
+APPLICATIONS
+• -applicationpanel
+• -disableapplications
+• -enableapplications
+Also implement application review functionality through the application management system.
+Features:
+• Application panel.
+• Configurable questions.
+• Application submission.
+• Discord account association.
+• Roblox account association.
+• Application activity tracking.
+• Sapling AI-writing detection integration.
+• Private application review channels.
+• Reviewer controls.
+• Application history.
+• Acceptance and denial.
+• Applicant DM notifications.
+• Configurable staff role assignment.
+Application review workflow
+Every submitted application must create a private review message in the configured staff application review channel.
+The Components V2 review interface must include:
+1. Accept
+2. Accept with Reason
+3. Deny
+4. Deny with Reason
+5. History
+6. Open Ticket with User
+7. View Submission
+Accept and deny must immediately record the decision.
+Accept with Reason and Deny with Reason must open working Discord modals.
+Every decision must record:
+• Application ID.
+• Applicant Discord ID.
+• Applicant Roblox ID.
+• Reviewer Discord ID.
+• Decision.
+• Reason.
+• Timestamp.
+History must display previous applications and decisions.
+Open Ticket with User must create a private ticket containing the applicant and authorized staff members, with a reference to the application.
+View Submission must display all original answers and available application activity information.
+Applicant notifications
+Send the applicant a professional DM when:
+• Their application is received.
+• Their application is accepted.
+• Their application is denied.
+• Additional information is requested, where supported.
+Include the decision reason when provided.
+If DMs are disabled, record the delivery failure and notify the reviewing staff.
+Prevent multiple reviewers from making conflicting decisions. Use database transactions or equivalent safeguards.
+Keep review controls available for viewing history after a decision, while disabling duplicate decision actions.
+APPLICATION ACTIVITY AND PRIVACY
+The application system must collect:
+• Discord account information.
+• Roblox account information.
+• Submission time.
+• Time spent completing the application.
+• Page exits and returns.
+• Amount of text typed.
+• Amount of text pasted.
+IMPORTANT:
+A Discord modal cannot accurately track browser page exits, time spent on a web page, or typing versus pasting.
+If these features are required, implement a secure application portal with Discord OAuth authentication and connect it to the Discord bot.
+Do not claim that browser activity is being tracked if it is not.
+Use Sapling to check submitted answers where supported.
+AI-writing detection must be treated as an indicator, not definitive proof of misconduct.
+Application answers and activity records must only be visible to authorized application reviewers.
+GIVEAWAYS
+• /giveaway start
+• /giveaway end
+• /giveaway reroll
+Implement real giveaway functionality, participant tracking, winner selection, persistent records, and configurable announcements.
+ACCOUNT AND COMMUNITY
+• /afk
+• /getinfo
+• /playtime me
+• /playtime user
+• /playtime leaderboard
+• -group accept
+• /group accept
+• -group request-lists
+• /group request-lists
+Implement:
+• AFK status.
+• AFK return notifications.
+• Roblox account lookup.
+• Roblox profile information.
+• Roblox group rank.
+• Playtime tracking where supported.
+• Playtime leaderboards.
+• Roblox group request functionality where supported.
+Use Roblox and Bloxlink integrations appropriately.
+ECONOMY
+Implement the following optional community economy module:
+• -balance /balance
+• -daily /daily
+• -work /work
+• -deposit /deposit
+• -withdraw /withdraw
+• -pay /pay
+• -rob /rob
+• -hack /hack
+• -coinflip /coinflip
+• -slots /slots
+• -blackjack /blackjack
+• -roulette /roulette
+• -dice /dice
+• -higherlower /higherlower
+• -crash /crash
+• -shop /shop
+• -buy /buy
+• -sell /sell
+• -chart /chart
+• -portfolio /portfolio
+• -leaderboard /leaderboard
+• /eco add
+• /eco remove
+• /eco set
+• /eco reset
+• /eco help
+Use persistent balances, transaction history, configurable rewards, and appropriate anti-abuse protections.
+Crypto market functionality must use a real data source if enabled. Never fabricate market prices.
+UTILITY
+• -mc /mc
+• -commands
+• /staff feedback
+• -dashboard
+• -regulation
+• -testwelcome
+• -testboost
+• -testtag
+• -purge [amount]
+• /say
+• /jsonv2
+• /cloneemoji
+Implement real functionality for every command.
+1. COMMAND DIRECTORY
+The /commands and -commands commands must display the complete registered command catalog.
+Include:
+• Command name.
+• Description.
+• Category.
+• Usage.
+• Required permissions.
+• Prefix and slash syntax where supported.
+Use Components V2 with:
+• Category dropdown.
+• Previous and next buttons.
+• Pagination.
+• Command counts.
+• Permission information.
+The directory must be generated from the actual command registry, not manually maintained text.
+1. GROQ AI SUPPORT ASSISTANT
+Build a real AI support assistant powered by Groq.
+Its identity:
+West Virginia Roleplay Community Support Assistant
+The assistant must understand WVRP’s rules, regulations, departments, applications, tickets, sessions, and ER:LC community procedures.
+Its purpose is to help members receive answers without always requiring human staff intervention.
+Ticket AI functionality
+• Read relevant messages in the current ticket.
+• Understand the member’s question and conversation context.
+• Answer common community questions.
+• Explain application procedures.
+• Explain department requirements.
+• Explain ticket procedures.
+• Provide ER:LC-related assistance.
+• Maintain a professional and friendly WVRP identity.
+• Avoid inventing policies or information.
+• Escalate sensitive or complicated situations to staff.
+The AI must not approve applications, issue punishments, or make management decisions.
+Staff must be able to pause and resume the AI assistant inside individual tickets.
+Ticket messages sent to Groq must only be used to generate support responses. Do not claim that data is never retained by a provider unless verified by its actual terms and configuration.
+1. GROQ WATCHDOG
+Create a separate Watchdog system powered by Groq.
+It should monitor supported ER:LC server information and relevant event logs.
+Implement configurable monitoring for:
+• Suspicious activity.
+• Potential rule violations.
+• Repeated incidents.
+• Livery detection alerts.
+• Other configurable server monitoring events.
+Watchdog should provide staff with useful incident summaries and evidence references.
+Do not allow AI alone to issue serious punishments.
+Keep automated actions configurable, permission-controlled, and disabled by default until explicitly configured.
+1. SAPLING INTEGRATION
+Integrate Sapling for staff application answer analysis.
+Implement:
+• API integration.
+• Answer submission.
+• Detection results.
+• Reviewer-visible indicators.
+• Error handling.
+• Configurable analysis settings.
+Never fabricate detection results.
+If Sapling is unavailable, clearly indicate that analysis could not be completed.
+1. PRIVACY AND ACCESS CONTROL
+Implement strict role-based permissions.
+Examples:
+• Only authorized staff can access staff panels.
+• Only application reviewers can view staff applications.
+• Only management can view leave reasons and modify quota tools or shifts.
+• Punishment logs, shift logs, and leave requests must be sent to private staff channels.
+• Applicants must not access reviewer discussions.
+• Members must not access other users’ private transcripts.
+Store sensitive API keys in environment variables.
+Never expose API keys, private application answers, or confidential staff records in public channels.
+1. DATABASE
+Use SQLite with better-sqlite3.
+Create persistent database tables for:
+• Users.
+• Roblox accounts.
+• Tickets.
+• Ticket participants.
+• Ticket transcripts.
+• Applications.
+• Application answers.
+• Application activity.
+• Application decisions.
+• Application reviewer history.
+• Staff records.
+• Promotions.
+• Infractions.
+• Blacklists.
+• Shifts.
+• Departments.
+• Training sessions.
+• Training evaluations.
+• Giveaways.
+• Economy.
+• Transactions.
+• Server settings.
+• Audit logs.
+• AI configuration.
+• Watchdog incidents.
+Implement database migrations, indexes, validation, and safe database operations.
+All important records must survive bot restarts.
+1. WEST VIRGINIA ROLEPLAY BRANDING
+All messages and interfaces must represent:
+WEST VIRGINIA ROLEPLAY (WVRP)
+Do not use New York City Roleplay, Los Angeles Roleplay, or other community branding in the finished product.
+Build a reusable Components V2 design system.
+Support:
+• Configurable primary colors.
+• Configurable secondary colors.
+• Top banners.
+• Bottom banners.
+• Custom emojis.
+• Custom thumbnails.
+• Server logo.
+• Professional timestamps.
+• Consistent footer branding.
+• Reusable message containers.
+• Consistent buttons and dropdowns.
+I will provide the actual banner images, custom emojis, branding assets, and visual references later.
+Create a centralized configuration for these assets. Do not invent permanent image URLs or replace my future assets with random images.
+1. CONFIGURATION
+Create a complete .env.example.
+Include configuration for:
+• Discord bot token.
+• Discord application ID.
+• Discord server ID.
+• Default prefix.
+• Database location.
+• WVRP branding.
+• Embed colors.
+• Banner URLs.
+• Staff role IDs.
+• Management role IDs.
+• Application reviewer role IDs.
+• Ticket categories and channels.
+• Logging channels.
+• Staff application settings.
+• Roblox API configuration.
+• Bloxlink API configuration.
+• ER:LC API key.
+• Groq API key.
+• Sapling API key.
+Never hardcode secrets.
+1. PROJECT ARCHITECTURE
+Create a professional modular project structure.
+Separate:
+• Commands.
+• Events.
+• Interaction handlers.
+• Prefix handlers.
+• Slash command deployment.
+• Components V2 builders.
+• Ticket system.
+• Application system.
+• Staff management.
+• ER:LC integration.
+• Groq AI.
+• Watchdog.
+• Sapling integration.
+• Roblox integration.
+• Database.
+• Permissions.
+• Utilities.
+• Configuration.
+Every module must be independently maintainable.
+Do not put the entire bot into one enormous JavaScript file.
+1. DEPLOYMENT AND VALIDATION
+Create:
+• package.json
+• .env.example
+• README.md
+• Database initialization.
+• Database migrations.
+• Command loader.
+• Event loader.
+• Interaction handlers.
+• Prefix handlers.
+• deploy-commands.js
+Provide these commands:
+npm install node deploy-commands.js node index.js
+The deployment script must:
+1. Discover registered slash commands.
+2. Validate command definitions.
+3. Detect duplicate names.
+4. Identify missing command files.
+5. Identify invalid command definitions.
+6. Register all valid slash commands.
+7. Report exact deployment totals.
+The prefix loader must independently load all supported prefix commands.
+Do not report successful deployment if commands failed.
+1. TESTING AND QUALITY ASSURANCE
+Before claiming the bot is complete:
+• Validate every command.
+• Test slash command interactions.
+• Test prefix commands.
+• Test permission checks.
+• Test ticket creation and closure.
+• Test transcripts.
+• Test application submissions.
+• Test every application review button.
+• Test reason modals.
+• Test applicant DMs.
+• Test application history.
+• Test database persistence.
+• Test ER:LC API failure handling.
+• Test Groq failure handling.
+• Test Sapling failure handling.
+• Test bot restarts.
+• Test unauthorized interactions.
+Do not create placeholder commands.
+Do not create buttons that do nothing.
+Do not claim functionality exists unless it has actually been implemented.
+1. FUTURE EXPANSION
+The bot must be designed to support future modules.
+I intend to build a separate music bot later.
+Do not add music functionality to this bot.
+Keep the architecture modular so additional systems can be integrated in the future without rewriting the existing bot.
+FINAL INSTRUCTIONS
+Build the actual working West Virginia Roleplay Discord bot.
+Prioritize functional backend systems, persistent data, reliable interactions, and professional Components V2 interfaces.
+Do not substitute a dashboard for a Discord bot.
+Do not generate mock data as if it were real.
+Do not remove requested functionality to simplify development.
+Do not silently skip features.
+If an integration requires an API key or external configuration, implement its actual integration and clearly document what must be configured.
+If the entire project cannot fit in one generation, build it in organized phases while preserving a consistent project architecture.
+At the end of each phase, report:
+• Files created.
+• Features completed.
+• Commands implemented.
+• Integrations completed.
+• Remaining work.
+• Tests performed.
+• Any configuration still required.
+The final result must be a professional, expandable, fully functional West Virginia Roleplay Discord management bot using Discord Components V2. WVRP — BRANDING, VISUAL ASSETS & COMPONENTS V2 REFERENCE INTEGRATION
+I will be providing visual assets and screenshots for West Virginia Roleplay (WVRP).
+Your job is to inspect every uploaded image and integrate its design into the actual Discord bot.
+IMPORTANT: Do not invent replacement designs when I provide reference images. Follow my supplied assets and screenshots as closely as technically possible.
+1. TOP BANNER
+I will provide the official WVRP top banner.
+Requirements:
+• Use the exact image I provide.
+• Integrate it into supported Discord Components V2 layouts.
+• Use it consistently across designated bot panels.
+• Preserve its original appearance.
+• Do not crop, stretch, recolor, or recreate it unless requested.
+• Store its URL in centralized configuration.
+1. BOTTOM BANNER
+I will provide the official WVRP bottom banner.
+Requirements:
+• Use the exact supplied image.
+• Place it at the bottom of designated panels.
+• Keep spacing and proportions consistent.
+• Do not substitute a different image.
+• Allow individual modules to enable or disable the bottom banner.
+1. SERVER LOGO
+I will provide the official WVRP server logo.
+Use it for:
+• Welcome panels.
+• Ticket panels.
+• Application panels.
+• Staff panels.
+• Session announcements.
+• ER:LC information panels.
+• Community announcements.
+• Other designated Components V2 interfaces.
+Preserve the logo’s original proportions and transparency.
+1. CUSTOM EMOJIS
+I will provide the actual Discord custom emoji IDs and names.
+Requirements:
+• Create a centralized emoji configuration.
+• Use the correct custom emoji in its designated interface.
+• Support static and animated custom emojis.
+• Never invent emoji IDs.
+• Never replace supplied emojis with random Unicode emojis unless necessary as a fallback.
+Create an emoji registry that can be updated without editing every command file.
+1. BUTTON STYLES
+I will provide screenshots showing the button designs I want.
+Inspect:
+• Button labels.
+• Button order.
+• Button colors.
+• Button styles.
+• Emoji placement.
+• Button grouping.
+• Interaction behavior.
+• Disabled states.
+• Success and failure states.
+Reproduce the requested appearance using actual Discord buttons.
+Use the appropriate Discord button styles:
+• Primary.
+• Secondary.
+• Success.
+• Danger.
+• Link.
+Do not use decorative buttons that do not perform their advertised actions.
+1. COMPONENTS V2 PANEL REFERENCES
+I will upload screenshots of existing Discord panels and interfaces.
+Analyze each screenshot carefully.
+Identify:
+• Container structure.
+• Text displays.
+• Headers.
+• Separators.
+• Sections.
+• Thumbnails.
+• Media galleries.
+• Buttons.
+• Dropdowns.
+• Modals.
+• Images.
+• Footer arrangements.
+• Spacing and layout.
+• Interaction flow.
+Recreate the visual structure using actual Discord Components V2 builders and supported Discord features.
+Do not use ordinary embeds as a replacement for Components V2.
+If an element shown in a screenshot is not supported by Discord’s actual API, explain the limitation and implement the closest supported alternative.
+1. CENTRALIZED BRANDING CONFIGURATION
+Create a dedicated branding configuration file.
+It must contain:
+• Top banner URL.
+• Bottom banner URL.
+• Server logo URL.
+• Custom emoji IDs.
+• Primary color.
+• Secondary color.
+• Success color.
+• Danger color.
+• Button configuration.
+• Panel configuration.
+• Footer branding.
+Every command and system must reuse this configuration.
+Do not hardcode branding assets individually into every command.
+1. GLOBAL DESIGN CONSISTENCY
+Apply the supplied branding consistently across:
+• Ticket system.
+• Application system.
+• Staff management.
+• Infraction panels.
+• Shift management.
+• Session panels.
+• Department panels.
+• Training panels.
+• ER:LC information.
+• AI support assistant.
+• Watchdog notifications.
+• Welcome messages.
+• Boost messages.
+• Giveaway panels.
+• Command directory.
+• Community utilities.
+Different modules may have their own layouts, but they must all follow the same WVRP visual identity.
+1. IMAGE AND REFERENCE HANDLING
+For every image or screenshot I upload:
+1. Inspect the image.
+2. Identify what it represents.
+3. Identify its visual elements.
+4. Identify its intended location in the bot.
+5. Record the relevant design requirements.
+6. Implement the design in the appropriate module.
+Do not assume every screenshot is a request to recreate an entire panel. Follow my explanation accompanying each upload.
+Do not overwrite previously approved assets without my permission.
+1. IMPORTANT DEVELOPMENT RULES
+• Do not generate random banners.
+• Do not invent custom emoji IDs.
+• Do not replace my official logo.
+• Do not use another roleplay community’s branding.
+• Do not simplify my reference designs without permission.
+• Do not create fake Discord interfaces.
+• Do not use unsupported Components V2 elements.
+• Keep all assets configurable.
+• Keep all visual builders reusable.
+The final result must look like one professionally designed West Virginia Roleplay Discord bot, not a collection of unrelated bot modules.
+IMPORTANT: Wait for me to provide the actual images, emoji IDs, and screenshots. Do not finalize the visual designs until I have supplied them. WVRP — SCREENSHOT REPLICATION, AI SYSTEMS & COMPLETE FUNCTIONAL IMPLEMENTATION
+You are developing the West Virginia Roleplay (WVRP) Discord management bot.
+I will provide screenshots, images, Discord messages, bot interfaces, and examples from other roleplay communities.
+Your responsibility is to study these references and recreate their visual appearance, functionality, interaction behavior, and overall experience inside my actual WVRP Discord bot.
+This is not a request to create a mockup.
+Everything must be implemented in the existing Node.js, JavaScript ES Modules, discord.js v14 project using actual Discord Components V2 functionality.
+1. SCREENSHOT ANALYSIS SYSTEM
+Every time I upload a screenshot, you must carefully inspect it before making changes.
+Identify:
+• Overall layout.
+• Container arrangement.
+• Text formatting.
+• Titles and descriptions.
+• Colors.
+• Images and thumbnails.
+• Custom emojis.
+• Buttons and their styles.
+• Dropdown menus.
+• Select menus.
+• Modals.
+• Separators.
+• Footer arrangement.
+• Button placement.
+• Interaction behavior.
+• Information displayed.
+• User permissions.
+• What happens after each interaction.
+Do not simply copy the screenshot’s appearance while ignoring its functionality.
+I want the actual system recreated.
+1. VISUAL REPLICATION
+Recreate the supplied references as closely as Discord’s actual API allows.
+Requirements:
+• Use Discord Components V2.
+• Use proper container layouts.
+• Match the original component arrangement.
+• Match button colors and labels.
+• Match dropdown options.
+• Match spacing and text hierarchy.
+• Use my supplied WVRP banners.
+• Use my supplied server logo.
+• Use my supplied custom emojis.
+• Use my approved color scheme.
+Do not substitute ordinary embeds for Components V2.
+If something cannot be reproduced exactly because of Discord API limitations, explain the limitation and implement the closest supported alternative.
+1. INTERACTION REPLICATION
+Every interactive element shown in my screenshots must be examined.
+For each button, dropdown, or modal, determine:
+• What happens when clicked?
+• Who can interact with it?
+• What information is collected?
+• What database records are created or updated?
+• What message is displayed afterward?
+• What permissions are required?
+• Does the interaction update the original message?
+• Does it open another private channel?
+• Does it send a DM?
+Implement the actual behavior.
+No decorative or nonfunctional buttons.
+1. GROQ AI — WVRP COMMUNITY ASSISTANT
+Build a fully functional AI assistant powered by Groq.
+The assistant’s identity is:
+West Virginia Roleplay Community Assistant
+It must act as an intelligent community support representative.
+It should understand:
+• WVRP community rules.
+• Community regulations.
+• Department requirements.
+• Staff applications.
+• Department applications.
+• Tickets.
+• ER:LC gameplay.
+• Server procedures.
+• Community announcements.
+• Staff policies.
+• Common member questions.
+Ticket AI
+Inside support tickets, the assistant should:
+1. Read the relevant ticket conversation.
+2. Understand what the member needs.
+3. Answer questions naturally.
+4. Provide accurate WVRP-specific information.
+5. Reference approved community documentation.
+6. Ask relevant clarification questions.
+7. Recognize when staff intervention is necessary.
+8. Escalate complicated or sensitive situations.
+The assistant must not behave like a generic chatbot.
+It must have a dedicated WVRP system prompt and knowledge base.
+AI Controls
+Implement:
+• Enable AI.
+• Disable AI.
+• Pause AI in individual tickets.
+• Resume AI in individual tickets.
+• Configure AI response behavior.
+• Configure response cooldowns.
+• Configure allowed channels.
+• Configure escalation settings.
+• View AI activity logs.
+Staff must always be able to take control of a ticket.
+1. GROQ WATCHDOG AI
+Create a separate AI-powered Watchdog system.
+Its purpose is to assist WVRP staff with monitoring ER:LC server activity.
+Use supported ER:LC API information and actual event logs.
+Implement:
+• Incident monitoring.
+• Suspicious activity analysis.
+• Repeated incident detection.
+• Configurable rule monitoring.
+• Incident summaries.
+• Staff notifications.
+• Evidence references.
+• Watchdog history.
+• Configurable monitoring channels.
+The AI must distinguish between verified events and possible suspicious behavior.
+Do not fabricate incidents.
+Do not automatically issue serious punishments based solely on AI conclusions.
+All monitoring and automated actions must be configurable.
+1. STAFF APPLICATION AI REVIEW
+Integrate Sapling for application answer analysis.
+When an application is submitted:
+1. Store the original answers.
+2. Associate the application with the applicant’s Discord account.
+3. Associate the application with their Roblox account.
+4. Submit supported answer text to Sapling.
+5. Store the returned analysis.
+6. Display the result inside the private reviewer interface.
+The application review system must include:
+• Accept.
+• Accept with Reason.
+• Deny.
+• Deny with Reason.
+• History.
+• Open Ticket with User.
+• View Submission.
+Reason buttons must open working modals.
+Decisions must be recorded permanently.
+Applicants must receive their results through Discord DMs.
+Sapling results must be presented as indicators, not definitive proof of AI usage.
+Only authorized reviewers may access application answers and private activity information.
+1. STAFF APPLICATION ACTIVITY TRACKING
+Where the application portal supports it, record:
+• Completion duration.
+• Page navigation and exits.
+• Typed text.
+• Pasted text.
+• Submission timestamp.
+• Discord identity.
+• Roblox identity.
+Use a secure web application connected to Discord OAuth when necessary.
+Do not claim that Discord modals provide browser activity tracking.
+1. SCREENSHOT-DRIVEN SYSTEM DEVELOPMENT
+I will provide references for different systems, including:
+• Ticket panels.
+• Ticket channels.
+• Ticket controls.
+• Application panels.
+• Application review messages.
+• Staff dashboards.
+• Infraction messages.
+• Shift panels.
+• Session panels.
+• Department panels.
+• Training panels.
+• Giveaway panels.
+• ER:LC logs.
+• Watchdog alerts.
+• AI assistant messages.
+• Welcome messages.
+• Boost announcements.
+• Command directories.
+• Other community systems.
+Treat each reference as an implementation requirement.
+When I provide a screenshot:
+1. Identify the module.
+2. Analyze its layout.
+3. Identify its functionality.
+4. Explain what you found briefly.
+5. Implement it in the existing project.
+6. Test its interactions.
+7. Confirm which parts are complete.
+8. Preserve existing working functionality.
+9. EXISTING PROJECT PROTECTION
+This is extremely important.
+You are modifying an existing WVRP bot project.
+Never:
+• Delete existing commands.
+• Rename existing commands without permission.
+• Replace working modules unnecessarily.
+• Remove existing database records.
+• Rewrite unrelated systems.
+• Replace actual functionality with mockups.
+• Break prefix commands.
+• Break slash commands.
+• Remove existing API integrations.
+Before modifying a file, inspect its current implementation and dependencies.
+Preserve the existing architecture and integrate new functionality into it.
+1. DATABASE AND PERSISTENCE
+All systems must use persistent storage.
+Store:
+• AI configurations.
+• Ticket conversations and records.
+• Application submissions.
+• Reviewer decisions.
+• Staff actions.
+• Watchdog incidents.
+• AI activity logs.
+• System settings.
+• User information where necessary.
+Implement proper access controls and database migrations.
+1. QUALITY REQUIREMENTS
+Every feature must be real and functional.
+Test:
+• Buttons.
+• Dropdowns.
+• Modals.
+• Permission checks.
+• Database updates.
+• AI responses.
+• API requests.
+• Application decisions.
+• DM notifications.
+• Ticket creation.
+• Staff interactions.
+• Bot restarts.
+If an external API is unavailable, report that honestly.
+Never invent API responses or successful operations.
+1. WORKFLOW FOR MY REFERENCES
+I will send screenshots and assets progressively.
+Do not assume I have finished providing references after the first upload.
+Wait for my instructions before considering a reference collection complete.
+Do not independently redesign something I have already provided.
+When I say to recreate something, implement it.
+When I say to analyze something, analyze it without making unnecessary changes.
+When I say to rewrite a file, provide the complete replacement file rather than incomplete fragments.
+FINAL OBJECTIVE
+Create a professional, fully functional West Virginia Roleplay Discord management bot.
+The final product must combine:
+• Professional Components V2 interfaces.
+• Accurate screenshot-based replication.
+• Groq AI community support.
+• Groq AI Watchdog.
+• Sapling application analysis.
+• Complete staff application management.
+• Advanced ticket management.
+• ER:LC API integration.
+• Persistent database systems.
+• Secure staff permissions.
+• WVRP branding.
+The screenshots and assets I provide are the design references.
+The actual working functionality is the priority.
+Do not stop at a visual recreation. Build the complete backend and interaction logic behind every system. WEST VIRGINIA ROLEPLAY — COMPLETE ER:LC API V2 INTEGRATION
+You are an expert Node.js developer specializing in Discord.js v14, Emergency Response: Liberty County (ER:LC), API integrations, real-time monitoring, and Discord Components V2.
+Build a complete, production-ready official ER:LC API v2 integration for the existing West Virginia Roleplay (WVRP) Discord bot.
+IMPORTANT:
+• Use the official ER:LC API v2.
+• Do not use unofficial endpoints.
+• Do not fabricate live information.
+• Do not create fake player lists or fake logs.
+• Integrate into the existing WVRP bot.
+• Do not replace or remove existing commands.
+• Do not create a separate unrelated bot.
+• Use the actual API documentation to verify endpoints, authentication, request methods, and response structures.
+Official API documentation: https://apidocs.policeroleplay.community/
+1. API CONNECTION
+Use the official API v2 base URL:
+https://api.erlc.gg/v2
+Read the API key from .env.
+Environment configuration:
+ERLC_API_KEY= ERLC_ENABLED=true ERLC_POLL_INTERVAL=15000 ERLC_TIMEOUT=10000
+Implement:
+• API authentication.
+• Reusable API client.
+• Request validation.
+• Response parsing.
+• Rate-limit handling.
+• Timeout handling.
+• Error handling.
+• Retry logic with appropriate backoff.
+• API availability monitoring.
+• Request logging without exposing secrets.
+• Cache management.
+Never expose the API key in Discord messages or logs.
+If the API key is missing or invalid, ER:LC functionality should clearly report its status while all unrelated Discord bot systems remain operational.
+1. SERVER INFORMATION
+Implement:
+• /erlc info
+• /erlc server
+• /erlc status
+Retrieve actual available server information, including:
+• Server name.
+• Current player count.
+• Maximum player capacity.
+• Server join information, if supported.
+• Queue information, if supported.
+• Available server status information.
+Create a professional Components V2 server information panel.
+Update live information using configurable polling.
+Clearly distinguish cached data from freshly retrieved data.
+1. PLAYER MANAGEMENT
+Implement:
+• /erlc players
+• /erlc player
+• /erlc staff
+Retrieve actual player information from the API.
+Display available fields such as:
+• Player username.
+• Player ID.
+• Current team.
+• Permission information.
+• Callsign, if available.
+• Other supported player information.
+Include:
+• Team filtering.
+• Player search.
+• Pagination.
+• Staff filtering.
+• Online staff lists.
+• Player count summaries.
+Do not assume an API field exists until verified.
+1. ER:LC LOGGING SYSTEM
+Create a complete logging system.
+Use the official API’s supported server log endpoints.
+Support available event categories:
+• Player joins.
+• Player leaves.
+• Kills.
+• Vehicle spawning.
+• Vehicle deletion, if supported.
+• Emergency calls.
+• Moderator actions.
+• Server commands.
+• Other supported events.
+Implement:
+• Configurable logging channels.
+• Event categorization.
+• Log formatting.
+• Duplicate prevention.
+• Polling checkpoints.
+• Persistent event IDs or deduplication fingerprints.
+• Error recovery.
+• Historical log storage where appropriate.
+Each log must show the actual available information.
+Never generate fictional log entries.
+1. LIVE LOGGING AND POLLING
+Build a reliable polling system.
+Requirements:
+• Configurable polling interval.
+• Efficient API requests.
+• Independent polling jobs.
+• Database checkpoints.
+• Duplicate prevention.
+• Recovery after bot restarts.
+• Rate-limit protection.
+• Monitoring of polling failures.
+Do not poll excessively or exceed documented API limits.
+Do not let one failed endpoint stop the entire integration.
+1. IN-GAME SERVER COMMANDS
+Implement:
+/erlc run
+This command must execute supported ER:LC server commands through the official API command endpoint.
+Examples may include supported commands for:
+• Announcements.
+• Server moderation.
+• Player management.
+• Server administration.
+IMPORTANT:
+Verify the exact supported commands against official ER:LC documentation.
+Implement:
+• Permission checks.
+• Argument validation.
+• Command execution feedback.
+• Error responses.
+• Execution audit logs.
+• Staff identity tracking.
+Only authorized high-ranking staff should execute administrative server commands.
+Never report success unless the API confirms it.
+1. SERVER ANNOUNCEMENTS
+Implement:
+/erlc announce
+Allow authorized staff to send announcements into the ER:LC server using the supported API command.
+Include:
+• Message validation.
+• Permission checks.
+• Character limits.
+• Execution feedback.
+• Audit logging.
+1. WATCHDOG SYSTEM
+Build a separate WVRP Watchdog powered by Groq.
+The Watchdog must use real ER:LC API information and supported logs.
+Its purpose is to identify potential rule violations and notify authorized staff.
+Monitor configurable events such as:
+• Repeated suspicious behavior.
+• Possible RDM incidents.
+• Unusual kill patterns.
+• Suspicious player activity.
+• Repeated vehicle-related incidents.
+• Livery violations where supported by actual available data.
+• Other configurable community rules.
+For every incident, record:
+• Incident ID.
+• Player username.
+• Player ID.
+• Event timestamp.
+• Relevant actual log entries.
+• Evidence references.
+• Watchdog analysis.
+• Confidence or uncertainty.
+• Reviewer status.
+Send incident reports to a private Watchdog channel.
+Include Components V2 buttons:
+• View Incident.
+• View Player.
+• Mark Reviewed.
+• Dismiss.
+• Escalate to Staff.
+Do not automatically punish users based only on AI conclusions.
+AI findings must be clearly distinguished from verified API events.
+1. LIVERY DETECTION
+Create a configurable livery monitoring system.
+Use only actual data available through the official API or another explicitly configured supported source.
+Implement:
+• Whitelist management.
+• Authorized livery records.
+• Violation reporting where verifiable.
+• Staff review.
+• Incident history.
+Commands:
+• /whitelist
+• /unwhitelist
+• /whitelists
+Never claim that the API provides vehicle image recognition or livery inspection if it does not.
+If additional image-based verification is needed, implement it as a separate optional integration.
+1. COMMS CHECKER
+Build a configurable communications monitoring module.
+Commands:
+• /comms whitelist
+• /comms unwhitelist
+• /comms whitelists
+• /comms message
+Use actual supported data sources.
+Do not claim to monitor private in-game communications unless the official API explicitly exposes that information.
+Support whitelist management, configurable messages, and audit logging.
+1. STAFF SHIFT INTEGRATION
+Connect the existing WVRP Discord staff shift system to ER:LC where supported.
+Implement:
+• Online in-game staff detection.
+• Discord staff matching.
+• Staff shift status.
+• In-game staff activity.
+• Staff presence reports.
+• Shift history.
+Use reliable account matching.
+Do not automatically assume two accounts belong to the same person based only on similar usernames.
+Create configurable Roblox-to-Discord account mappings.
+1. COMPONENTS V2 PANELS
+Build professional WVRP Components V2 interfaces for:
+• Server status.
+• Player lists.
+• In-game staff.
+• Kill logs.
+• Join/leave logs.
+• Emergency calls.
+• Moderator logs.
+• Watchdog incidents.
+• API health.
+Use the existing WVRP branding configuration.
+I will provide screenshots, banners, emojis, and panel references separately.
+Do not invent permanent branding assets.
+1. DATABASE
+Use the existing SQLite database.
+Create tables for:
+• ERLC configuration.
+• API status.
+• Player snapshots where appropriate.
+• Player account mappings.
+• Server events.
+• Kill logs.
+• Join/leave history.
+• Vehicle events.
+• Emergency calls.
+• Moderator logs.
+• Server command history.
+• Watchdog incidents.
+• Watchdog reviews.
+• Whitelists.
+• Polling checkpoints.
+• API health history.
+Implement migrations and database indexes.
+Avoid storing unnecessary personal information.
+1. ERROR HANDLING
+Handle:
+• HTTP 400.
+• HTTP 401.
+• HTTP 403.
+• HTTP 404.
+• HTTP 429.
+• HTTP 500.
+• Request timeouts.
+• Invalid JSON.
+• Missing API data.
+• Server unavailable.
+• Invalid commands.
+For a 403 Forbidden response:
+1. Identify the endpoint that failed.
+2. Report the actual API error.
+3. Do not fabricate a successful response.
+4. Avoid repeatedly retrying a permission-denied request.
+5. Keep unrelated bot systems operational.
+6. API HEALTH MONITORING
+Create an API health system that tracks:
+• Last successful request.
+• Last failed request.
+• Current API status.
+• Failed endpoint.
+• Response time.
+• Rate-limit information when available.
+• Last successful player refresh.
+• Last successful log refresh.
+Provide a private staff health panel.
+1. SECURITY
+• Keep API keys in environment variables.
+• Never expose API credentials.
+• Restrict server commands by role.
+• Restrict configuration changes to management.
+• Audit all administrative actions.
+• Validate user input.
+• Prevent unauthorized interactions.
+• Apply sensible cooldowns.
+• Prevent duplicate execution.
+1. PROJECT INTEGRATION
+Integrate everything into the existing WVRP architecture.
+Before creating files:
+1. Inspect the existing project.
+2. Identify the current command system.
+3. Identify existing ER:LC code.
+4. Identify existing database tables.
+5. Reuse working API functions.
+6. Avoid duplicate implementations.
+7. Preserve every existing command.
+Use reusable API services and shared handlers.
+Both slash and prefix commands must use the same business logic where applicable.
+1. TESTING
+Test:
+• API authentication.
+• Server information.
+• Player retrieval.
+• Staff retrieval.
+• Log retrieval.
+• Polling.
+• Deduplication.
+• Server command execution.
+• Permission checks.
+• Database persistence.
+• API failure recovery.
+• Watchdog alerts.
+• Components V2 interactions.
+Do not claim that an endpoint works without testing it.
+FINAL REQUIREMENT
+Build a complete, reliable, expandable ER:LC API v2 integration for West Virginia Roleplay.
+The API must be the actual source of server information.
+Groq must provide intelligent analysis, not invented evidence.
+Discord Components V2 must provide the staff interface.
+SQLite must preserve records.
+The existing WVRP bot must remain fully operational throughout the integration. WVRP — PROFESSIONAL DISCORD BOT PROJECT STRUCTURE & FILE ORGANIZATION
+You are a senior Node.js software architect specializing in Discord.js v14 production bots.
+I want you to organize my entire West Virginia Roleplay (WVRP) Discord bot into a professional, scalable, modular project structure.
+IMPORTANT: I do not want a simple example folder structure. I want you to ACTUALLY organize and implement the project files.
+Do not put the entire bot inside index.js. Do not put every command inside one file. Do not combine unrelated systems into enormous files. Do not create empty folders containing placeholder files. Every file must have a clear responsibility.
+Use:
+• Node.js
+• JavaScript ES Modules
+• discord.js v14
+• SQLite with better-sqlite3
+• dotenv
+• Modular command loading
+• Event-driven architecture
+• Reusable services and handlers
+1. REQUIRED PROJECT STRUCTURE
+Organize the bot using this structure. You may add additional folders when necessary, but do not remove the main architectural separation.
+WVRP/ │ ├── bot/ │ ├── index.js │ ├── client.js │ ├── deploy-commands.js │ │ │ ├── commands/ │ │ ├── admin/ │ │ ├── moderation/ │ │ ├── tickets/ │ │ ├── applications/ │ │ ├── staff/ │ │ ├── shifts/ │ │ ├── erlc/ │ │ ├── watchdog/ │ │ ├── sessions/ │ │ ├── economy/ │ │ ├── giveaways/ │ │ ├── utility/ │ │ └── account/ │ │ │ ├── events/ │ │ ├── client/ │ │ ├── guild/ │ │ ├── members/ │ │ ├── messages/ │ │ ├── interactions/ │ │ └── voice/ │ │ │ ├── handlers/ │ │ ├── commandHandler.js │ │ ├── eventHandler.js │ │ ├── interactionHandler.js │ │ ├── buttonHandler.js │ │ ├── modalHandler.js │ │ ├── selectMenuHandler.js │ │ ├── prefixHandler.js │ │ ├── autocompleteHandler.js │ │ └── errorHandler.js │ │ │ ├── services/ │ │ ├── erlc/ │ │ ├── groq/ │ │ ├── watchdog/ │ │ ├── sapling/ │ │ ├── roblox/ │ │ ├── bloxlink/ │ │ ├── tickets/ │ │ ├── applications/ │ │ ├── moderation/ │ │ ├── shifts/ │ │ ├── economy/ │ │ └── logging/ │ │ │ ├── database/ │ │ ├── index.js │ │ ├── connection.js │ │ ├── migrations/ │ │ ├── models/ │ │ ├── repositories/ │ │ └── queries/ │ │ │ ├── embeds/ │ │ ├── builders/ │ │ ├── panels/ │ │ ├── logs/ │ │ ├── tickets/ │ │ ├── applications/ │ │ ├── staff/ │ │ ├── erlc/ │ │ └── components/ │ │ │ ├── interactions/ │ │ ├── buttons/ │ │ ├── modals/ │ │ └── selectMenus/ │ │ │ ├── middleware/ │ │ ├── permissions.js │ │ ├── cooldowns.js │ │ ├── validation.js │ │ └── rateLimits.js │ │ │ ├── utils/ │ │ ├── logger.js │ │ ├── permissions.js │ │ ├── formatters.js │ │ ├── validators.js │ │ ├── pagination.js │ │ └── constants.js │ │ │ ├── config/ │ │ ├── index.js │ │ ├── roles.js │ │ ├── channels.js │ │ ├── permissions.js │ │ ├── branding.js │ │ └── erlc.js │ │ │ └── jobs/ │ ├── erlcPolling.js │ ├── watchdogMonitoring.js │ ├── inactivityChecker.js │ └── scheduledTasks.js │ ├── dashboard/ │ ├── routes/ │ ├── controllers/ │ ├── middleware/ │ ├── services/ │ └── public/ │ ├── shared/ │ ├── constants/ │ ├── schemas/ │ └── types/ │ ├── data/ │ ├── database/ │ ├── transcripts/ │ └── exports/ │ ├── logs/ │ ├── scripts/ │ ├── deploy-commands.js │ ├── migrate.js │ ├── backup.js │ └── diagnostics.js │ ├── tests/ │ ├── commands/ │ ├── services/ │ ├── database/ │ └── integration/ │ ├── .env ├── .env.example ├── .gitignore ├── package.json ├── README.md └── ecosystem.config.cjs
+1. COMMAND ORGANIZATION
+Every command must have its own file.
+Example:
+bot/commands/ ├── moderation/ │ ├── infract.js │ ├── infraction.js │ ├── gban.js │ └── gunban.js │ ├── erlc/ │ ├── erlc.js │ ├── whitelist.js │ ├── unwhitelist.js │ └── comms.js │ ├── applications/ │ ├── applicationpanel.js │ ├── enableapplications.js │ └── disableapplications.js │ └── tickets/ ├── ticketpanel.js ├── ticketbl.js └── testidle.js
+Requirements:
+• One command per file.
+• Every command must have its own name and description.
+• Support slash commands and prefix commands where applicable.
+• Share business logic between slash and prefix versions.
+• Use reusable services instead of duplicating logic.
+• Support aliases.
+• Support permissions.
+• Support cooldowns.
+• Support autocomplete when needed.
+• Support command categories.
+• Automatically discover commands from folders and subfolders.
+Do not silently drop commands that fail to load. Report their filename and exact error.
+1. HANDLERS
+Keep command handling separate from command implementation.
+commandHandler.js:
+• Load commands recursively.
+• Validate command exports.
+• Register commands in the client.
+• Detect duplicate command names.
+• Report loading errors.
+interactionHandler.js:
+• Route slash commands.
+• Route buttons.
+• Route select menus.
+• Route modals.
+• Route autocomplete.
+prefixHandler.js:
+• Detect configured prefix.
+• Parse command arguments.
+• Resolve aliases.
+• Execute prefix commands.
+• Apply permissions and cooldowns.
+eventHandler.js:
+• Load Discord events recursively.
+• Register event listeners.
+• Prevent duplicate event registration.
+Handlers must not contain all of the actual feature business logic.
+1. SERVICES
+Each major system must have its own service directory.
+Examples:
+services/erlc/
+• apiClient.js
+• serverService.js
+• playerService.js
+• logService.js
+• commandService.js
+• pollingService.js
+• healthService.js
+services/applications/
+• applicationService.js
+• reviewService.js
+• applicationHistory.js
+• notificationService.js
+services/tickets/
+• ticketService.js
+• transcriptService.js
+• ticketPermissions.js
+• ticketAI.js
+services/watchdog/
+• watchdogService.js
+• detectionService.js
+• incidentService.js
+• alertService.js
+Services contain reusable business logic. Commands, buttons, modals, and events call these services.
+1. DATABASE ORGANIZATION
+Keep database operations separate from Discord interactions.
+Use:
+• Database connection.
+• Database initialization.
+• Migrations.
+• Models.
+• Repositories.
+• Query helpers.
+Do not create a new SQLite connection every time a command runs.
+Use a shared database connection and parameterized SQL queries.
+Keep database initialization separate from bot startup.
+1. EMBEDS AND COMPONENTS V2
+All reusable Discord Components V2 layouts must live in the embeds directory.
+Organize:
+• Shared component builders.
+• Application panels.
+• Ticket panels.
+• Staff panels.
+• Infraction panels.
+• ER:LC panels.
+• Watchdog panels.
+• Session panels.
+• Logging layouts.
+Use reusable functions.
+Do not duplicate the same panel design across different commands.
+Use the official discord.js v14 Components V2 support correctly.
+1. CONFIGURATION
+All configurable values should be centralized.
+Examples:
+• Bot prefix.
+• Community name.
+• Embed colors.
+• Custom emoji IDs.
+• Role IDs.
+• Channel IDs.
+• ER:LC settings.
+• Permission settings.
+• Feature toggles.
+Use .env for secrets.
+Use configuration files for non-secret settings.
+Never hardcode API keys, tokens, or passwords.
+1. JOBS AND BACKGROUND TASKS
+Keep recurring tasks outside command files.
+Examples:
+• ER:LC polling.
+• Watchdog monitoring.
+• Staff inactivity checks.
+• Scheduled announcements.
+• Database backups.
+Jobs must start and stop safely.
+Prevent duplicate timers or polling loops.
+Handle failures without crashing the bot.
+1. DASHBOARD SEPARATION
+If the existing project includes a web dashboard, keep it separate from the Discord bot.
+Dashboard routes, controllers, middleware, and services must not be mixed into Discord command files.
+Share common database and business logic only where appropriate.
+1. TESTING AND DIAGNOSTICS
+Create diagnostics that verify:
+• Commands loaded.
+• Events loaded.
+• Interactions registered.
+• Database connection.
+• Database migrations.
+• ER:LC API connection.
+• Background jobs.
+• Environment configuration.
+• Missing required configuration.
+Add tests for important services and command behavior.
+1. IMPLEMENTATION RULES
+Before making changes:
+1. Inspect the entire existing repository.
+2. Identify current folders and files.
+3. Identify existing working commands.
+4. Identify existing services and database code.
+5. Create a migration plan.
+6. Preserve all existing functionality.
+7. Reorganize files safely.
+8. Update every import path.
+9. Update package scripts.
+10. Test startup and command deployment.
+Do not delete existing files simply because they do not fit the proposed structure.
+Move and refactor them safely.
+Do not create duplicate command registrations.
+Do not create placeholder files or fake implementations.
+Do not leave broken imports.
+Do not put multiple unrelated systems in one file.
+1. REQUIRED FINAL RESULT
+I expect:
+• A fully organized professional project.
+• Every command in its own file.
+• Separate handlers.
+• Separate services.
+• Separate database layer.
+• Separate Components V2 builders.
+• Separate event listeners.
+• Separate background jobs.
+• Centralized configuration.
+• Working imports.
+• Working command deployment.
+• Working bot startup.
+• Updated README.
+• Updated package.json scripts.
+The project must remain expandable so I can add new departments, commands, panels, integrations, and systems without rewriting the entire bot.
+After implementation, show me:
+1. The final folder tree.
+2. Files created.
+3. Files moved.
+4. Files updated.
+5. Existing features preserved.
+6. Commands successfully loaded.
+7. Any errors that remain.
+Do not claim success until you have actually tested the project
+This is for pinging directives or founder ship anti_ping.gif 280×148 pixels
+￼
+

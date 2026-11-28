@@ -1,0 +1,6 @@
+{
+  "name": "West Virginia Roleplay (WVRP) Management Bot",
+  "description": "Production Discord.js v14 Components V2 management bot for West Virginia Roleplay (WVRP) with SQLite, ER:LC API v2, Groq AI, Sapling, Tickets, Applications, Staff Management, Economy, Sessions, and Watchdog.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
